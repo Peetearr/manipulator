@@ -1,0 +1,87 @@
+<mujoco model="spherical_manipulator">
+    <compiler angle="radian" />
+    <option timestep=".01" />
+
+    <worldbody>
+        <geom type="sphere" size=".001" rgba="1 0 0 1" />
+        <body name="link_00">
+            <joint armature="1" name="joint_00_1" type="hinge" axis="0 0 1" />
+            <geom name="joint_00_1" type="cylinder" size=".0045 .0025" pos="-0.06704136775858706 0 -0.011830580583893613" euler="0 1.3961277300395534 0" />
+            <body name="link_10" pos="-0.06704136775858706 0 -0.011830580583893613" euler="0 1.3961277300395534 0">
+                <joint name="second_0" armature="1" type="hinge" axis="0 0 1" />
+                <geom name="joint_01_1" type="cylinder" size=".0045 .0025" pos="0 0 0.005" />                
+            </body>
+        </body>
+        <body name="link_01" euler="0 0 2.0943951023931953">
+            <joint armature="1" name="joint_00_2" type="hinge" axis="0 0 1" />
+            <geom name="joint_00_2" type="cylinder" size=".0045 .0025" pos="-0.06704136775858706 0 -0.011830580583893613" euler="0 1.3961277300395534 0" />
+            <body name="link_11" pos="-0.06704136775858706 0 -0.011830580583893613" euler="0 1.3961277300395534 0">
+                <joint name="second_1" armature="1" type="hinge" axis="0 0 1" />
+                <geom name="joint_01_2" type="cylinder" size=".0045 .0025" pos="0 0 0.005" />                
+            </body>
+        </body>
+        <body name="link_02" euler="0 0 -2.0943951023931953">
+            <joint armature="1" name="joint_00_3" type="hinge" axis="0 0 1" />
+            <geom name="joint_00_3" type="cylinder" size=".0045 .0025" pos="-0.06704136775858706 0 -0.011830580583893613" euler="0 1.3961277300395534 0" />
+            <body name="link_12" pos="-0.06704136775858706 0 -0.011830580583893613" euler="0 1.3961277300395534 0">
+                <joint name="second_2" armature="1" type="hinge" axis="0 0 1" />
+                <geom name="joint_01_3" type="cylinder" size=".0045 .0025" pos="0 0 0.005" />                
+            </body>
+        </body>
+
+        <body name="sup_00" euler="0 0 0.9646208259162241">
+            <joint armature="1" type="ball" />
+            <geom name="joint_11_1" type="cylinder" size=".0045 .0025" euler="0 -0.934677692117227 0" pos="-0.0507397964212237 0 0.03747277019060829" />
+            <body name="link_20" euler="0 -0.934677692117227 0" pos="-0.0507397964212237 0 0.03747277019060829">
+                <joint armature="1" type="hinge" axis="0 0 1" />
+                <geom name="joint_20" type="cylinder" size=".0045 .0025" pos="0 0 .005" />
+            </body>
+        </body>
+        <body name="sup_01" euler="0 0 3.059015928309419">
+            <joint armature="1" type="ball" />
+            <geom name="joint_11_2" type="cylinder" size=".0045 .0025" euler="0 -0.934677692117227 0" pos="-0.0507397964212237 0 0.03747277019060829" />
+            <body name="link_21" euler="0 -0.934677692117227 0" pos="-0.0507397964212237 0 0.03747277019060829">
+                <joint armature="1" type="hinge" axis="0 0 1" />
+                <geom name="joint_21" type="cylinder" size=".0045 .0025" pos="0 0 .005" />
+            </body>
+        </body>
+        <body name="sup_02" euler="0 0 5.153411030702615">
+            <joint armature="1" type="ball" />
+            <geom name="joint_11_3" type="cylinder" size=".0045 .0025" euler="0 -0.934677692117227 0" pos="-0.0507397964212237 0 0.03747277019060829" />
+            <body name="link_22" euler="0 -0.934677692117227 0" pos="-0.0507397964212237 0 0.03747277019060829">
+                <joint armature="1" type="hinge" axis="0 0 1" />
+                <geom name="joint_22" type="cylinder" size=".0045 .0025" pos="0 0 .005" />
+            </body>
+        </body>
+
+        <body name="plate">
+            <joint name="ball_0" armature="1" axis="1 0 0" />
+            <joint name="ball_1" armature="1" axis="0 1 0" />
+            <joint name="ball_2" armature="1" axis="0 0 1" />
+            
+            <geom type="sphere" size=".003" pos="0 0 .05" />
+            <site name="end" pos="0 0 .05" />
+        </body>
+    </worldbody>
+
+    <equality>
+        <weld name="sup_0" body1="sup_00" body2="link_10" />
+        <weld name="sup_1" body1="sup_01" body2="link_11" />
+        <weld name="sup_2" body1="sup_02" body2="link_12" />
+        
+        <weld name="end_0" body1="plate" body2="link_20" />
+        <weld name="end_1" body1="plate" body2="link_21" />
+        <weld name="end_2" body1="plate" body2="link_22" />
+    </equality>
+
+    <actuator>
+        <position name="act_0" joint="ball_0" dampratio="1" />
+        <position name="act_1" joint="ball_1" dampratio="1" />
+        <position name="act_2" joint="ball_2" dampratio="1" />
+    </actuator>
+
+    <sensor>
+        <gyro name="end_vel" site="end" />
+    </sensor>
+    
+</mujoco>
